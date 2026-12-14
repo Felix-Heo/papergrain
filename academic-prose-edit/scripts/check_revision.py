@@ -75,6 +75,28 @@ def tokens(rx, text, compact=False):
         yield re.sub(r"\s+", "", value) if compact else value
 
 
+# Compare only the same recognized token types, never the whole manuscript.
+WIDTH = str.maketrans("（），；［］％", "(),;[]%")
+REF_ITEM = re.compile(r"[A-Za-zÀ-ÿ\u3400-\u9fff .’'&、-]{1,100},(?:1[5-9]|20)\d\d[a-z]?")
+
+
+def display_key(rule, raw):
+    if rule == "number":
+        return raw.replace("％", "%")
+    if rule == "interval":
+        return raw.translate(WIDTH)
+    year = YEAR_REF.search(raw) if rule == "author_year" else None
+    i = year.start() if year else 0
+    ref = raw[i:]
+    if (ref[0], ref[-1]) not in (("（", "）"), ("(", ")"), ("[", "]"), ("［", "］")):
+        return raw
+    token = ref.translate(WIDTH)
+    body = "".join(s.strip(" \t　\u00a0\u202f") for s in re.split("([,;])", token[1:-1]))
+    if token[0] == "[" or year or all(REF_ITEM.fullmatch(part) for part in body.split(";")):
+        return raw[:i] + token[0] + body + token[-1]
+    return raw
+
+
 def narratives(text):
     """Small author/year heuristics; for ambiguous names also specify --term."""
     for match in YEAR_REF.finditer(text):
@@ -128,6 +150,14 @@ def compare(source, revision, terms=()):
     def diff(rule, label, old, new):
         a, b = Counter(old), Counter(new)
         if a != b:
+            if rule in ("number", "interval", "citation", "author_year"):
+                # Whitespace can cause a year alone to match CITATIONS as well
+                # as YEAR_REF. The latter always checks the full author/year.
+                left, right = ([display_key(rule, v) for v in seq
+                                if rule != "citation" or not YEAR_REF.fullmatch(v)]
+                               for seq in (old, new))
+                if left == right:
+                    return
             findings.append({"rule": rule, "severity": "block", "message": f"{label}有变化",
                              "missing": dict(a - b), "added": dict(b - a)})
         elif old != new:

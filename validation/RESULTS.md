@@ -101,9 +101,9 @@ python3 -B v2_check.py primary verify
 python3 -B v2_check.py secondary verify
 python3 -B v3_check.py primary verify
 python3 -B v3_check.py secondary verify
-python3 -B challenge.py ../academic-prose-edit/scripts/check_revision.py
-python3 -B lint_study.py ../academic-prose-edit/scripts/check_revision.py
-python3 -B lint_study.py ../academic-prose-edit/scripts/check_revision.py --round v3
+python3 -B challenge.py v3/frozen/scripts/check_revision.py
+python3 -B lint_study.py v3/frozen/scripts/check_revision.py
+python3 -B lint_study.py v3/frozen/scripts/check_revision.py --round v3
 ```
 
-第三版以相同结构使用 `v3` 后缀文件夹，另核对 `v3/editor-inputs.jsonl` 与已固定原文、初稿逐字一致。第二版默认读取 `../corpus_v2`、`../v2_editor/proposed.jsonl` 和 `../v2_comparator/revised.jsonl`，可用 `--corpus`、`--editor` 和 `--comparator` 覆盖路径。首版两项配对验证可用 `--corpus` 指定语料目录，其中额外比较还可用 `--comparator` 指定普通版 JSONL。最后三条命令将参数替换为所测脚本的路径；只有校验脚本 SHA 一致时才应期待逐项相同。保存的随机盐用于重建匿名次序，不是秘密凭证。哈希核对的是各阶段的字节一致性，不独立证明时间先后。二次评测须另生成输入和盐并重新盲化，不能把已经公开的答案称为新留出样本。
+第三版以相同结构使用 `v3` 后缀文件夹，另核对 `v3/editor-inputs.jsonl` 与已固定原文、初稿逐字一致。第二版默认读取 `../corpus_v2`、`../v2_editor/proposed.jsonl` 和 `../v2_comparator/revised.jsonl`，可用 `--corpus`、`--editor` 和 `--comparator` 覆盖路径。首版两项配对验证可用 `--corpus` 指定语料目录，其中额外比较还可用 `--comparator` 指定普通版 JSONL。最后三条历史命令指向[原版技能快照](v3/frozen/)里的核对脚本；只有校验脚本 SHA 一致时才应期待逐项相同。保存的随机盐用于重建匿名次序，不是秘密凭证。哈希核对的是各阶段的字节一致性，不独立证明时间先后。二次评测须另生成输入和盐并重新盲化，不能把已经公开的答案称为新留出样本。

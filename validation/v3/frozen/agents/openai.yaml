@@ -1,0 +1,4 @@
+interface:
+  display_name: "学术文本精修"
+  short_description: "精修中文论文的模板化表述，保留论点、证据强度、数字、引文与篇幅"
+  default_prompt: "请用 $academic-prose-edit 精修下列中文论文段落，保留原意、证据强度和大致篇幅，只返回修订正文。"

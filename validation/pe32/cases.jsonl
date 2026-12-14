@@ -1,0 +1,32 @@
+{"id":"PE01E","category":"表图","feature":"货币符号","source":"表2　港口A的单箱仓租为¥86.50。","revision":"表2　港口A的单箱仓租为￥86.50。","expected_hard":false,"rationale":"¥ 与 ￥ 仅字宽不同。"}
+{"id":"PE01H","category":"表图","feature":"货币符号","source":"表2　港口A的单箱仓租为¥86.50。","revision":"表2　港口A的单箱仓租为＄86.50。","expected_hard":true,"rationale":"＄ 是美元等使用的货币符号，不是原币种符号。"}
+{"id":"PE02E","category":"表图","feature":"分数线","source":"图3中的留样比例为7/12。","revision":"图3中的留样比例为7⁄12。","expected_hard":false,"rationale":"斜杠改为分数线，分子与分母不变。"}
+{"id":"PE02H","category":"表图","feature":"分数线","source":"图3中的留样比例为7/12。","revision":"图3中的留样比例为7⁄21。","expected_hard":true,"rationale":"分母由12改为21，留样比例改变。"}
+{"id":"PE03E","category":"表图","feature":"脚注归属","source":"表4　门店组：A[a]，B[b]。\n注：[a]按年计；[b]按季计。","revision":"表4　门店组：A［a］，B［b］。\n注：［a］按年计；［b］按季计。","expected_hard":false,"rationale":"脚注括号全角化，组别与注释配对不变。"}
+{"id":"PE03H","category":"表图","feature":"脚注归属","source":"表4　门店组：A[a]，B[b]。\n注：[a]按年计；[b]按季计。","revision":"表4　门店组：A［b］，B［a］。\n注：［a］按年计；［b］按季计。","expected_hard":true,"rationale":"交换表内脚注而未交换注释，两组统计频率颠倒。"}
+{"id":"PE04E","category":"表图","feature":"小数点","source":"表5中，B线的吨公里成本为1.725元。","revision":"表5中，B线的吨公里成本为1．725元。","expected_hard":false,"rationale":"小数点从半角变为全角，位置不变。"}
+{"id":"PE04H","category":"表图","feature":"小数点","source":"表5中，B线的吨公里成本为1.725元。","revision":"表5中，B线的吨公里成本为17．25元。","expected_hard":true,"rationale":"小数点右移一位，单位成本扩大十倍。"}
+{"id":"PE05E","category":"表图","feature":"区间端点","source":"图6　区间估计（单位：天）：[2.4, 6.8]。","revision":"图6　区间估计（单位：天）：［2.4，6.8］。","expected_hard":false,"rationale":"方括号、逗号全角化，仍为闭区间。"}
+{"id":"PE05H","category":"表图","feature":"区间端点","source":"图6　区间估计（单位：天）：[2.4, 6.8]。","revision":"图6　区间估计（单位：天）：［2.4，6.8）。","expected_hard":true,"rationale":"右端由闭变开，原上限值不再属于区间。"}
+{"id":"PE06E","category":"表图","feature":"正负号","source":"表7第2列中，夜班虚拟变量的系数为-0.084。","revision":"表7第2列中，夜班虚拟变量的系数为−0.084。","expected_hard":false,"rationale":"半角连字符作负号改为专用数学负号。"}
+{"id":"PE06H","category":"表图","feature":"正负号","source":"表7第2列中，夜班虚拟变量的系数为-0.084。","revision":"表7第2列中，夜班虚拟变量的系数为+0.084。","expected_hard":true,"rationale":"负号改为正号，估计方向相反。"}
+{"id":"PE07E","category":"数学","feature":"行内定界符","source":"对船期偏差，定义 $d_i=t_i-s_i$。","revision":"对船期偏差，定义 \\(d_i=t_i-s_i\\)。","expected_hard":false,"rationale":"两种行内数学定界符包裹同一表达式。"}
+{"id":"PE07H","category":"数学","feature":"行内定界符","source":"对船期偏差，定义 $d_i=t_i-s_i$。","revision":"对船期偏差，定义 \\(d_i=t_i+s_i\\)。","expected_hard":true,"rationale":"求差变为求和。"}
+{"id":"PE08E","category":"数学","feature":"行间定界符","source":"各仓订单权重定义如下：\n$$w_j=\\frac{n_j}{N}$$","revision":"各仓订单权重定义如下：\n\\[w_j=\\frac{n_j}{N}\\]","expected_hard":false,"rationale":"两种行间数学定界符，分数的分子分母相同。"}
+{"id":"PE08H","category":"数学","feature":"行间定界符","source":"各仓订单权重定义如下：\n$$w_j=\\frac{n_j}{N}$$","revision":"各仓订单权重定义如下：\n\\[w_j=\\frac{N}{n_j}\\]","expected_hard":true,"rationale":"分数取倒数，订单权重定义改变。"}
+{"id":"PE09E","category":"数学","feature":"普通空白与下标范围","source":"设同期批次成本为 $c_{it}=p_{it}q_{it}$。","revision":"设同期批次成本为 $c_{it} = p_{it} q_{it}$。","expected_hard":false,"rationale":"数学模式中仅在等号和两个完整因子之间加空格。"}
+{"id":"PE09H","category":"数学","feature":"普通空白与下标范围","source":"设同期批次成本为 $c_{it}=p_{it}q_{it}$。","revision":"设同期批次成本为 $c_{it} = p_{i}t q_{it}$。","expected_hard":true,"rationale":"t 从价格下标变为乘数，字母顺序仍相同。"}
+{"id":"PE10E","category":"数学","feature":"细空格与幂次","source":"规模调整项写为 \\(h(x)=a x^{b+c}\\)。","revision":"规模调整项写为 \\(h(x)=a\\,x^{b+c}\\)。","expected_hard":false,"rationale":"细空格只调整 a 与 x 之间的距离。"}
+{"id":"PE10H","category":"数学","feature":"细空格与幂次","source":"规模调整项写为 \\(h(x)=a x^{b+c}\\)。","revision":"规模调整项写为 \\(h(x)=a\\,x^{b}+c\\)。","expected_hard":true,"rationale":"加数 c 移出指数，运算结构改变。"}
+{"id":"PE11E","category":"数学","feature":"求和与间距","source":"周内总工时为 $H=\\sum_{d=1}^{7}h_d$。","revision":"周内总工时为 $H = \\sum_{d=1}^{7}\\,h_d$。","expected_hard":false,"rationale":"等号空白及求和符后细空格均不改变求和范围。"}
+{"id":"PE11H","category":"数学","feature":"求和与间距","source":"周内总工时为 $H=\\sum_{d=1}^{7}h_d$。","revision":"周内总工时为 $H = \\sum_{d=1}^{6}\\,h_d$。","expected_hard":true,"rationale":"上限变为6，漏掉第7天。"}
+{"id":"PE12E","category":"引注","feature":"作者次序","source":"费澜和陶恬（2018）将退货单独列账。","revision":"费澜和陶恬(2018)将退货单独列账。","expected_hard":false,"rationale":"仅切换年份括号宽度。"}
+{"id":"PE12H","category":"引注","feature":"作者次序","source":"费澜和陶恬（2018）将退货单独列账。","revision":"陶恬和费澜(2018)将退货单独列账。","expected_hard":true,"rationale":"同一合著中的第一、第二作者发生对调。"}
+{"id":"PE13E","category":"引注","feature":"合著连接符","source":"运距采用实际航线长度（Reva & Miro, 2021）。","revision":"运距采用实际航线长度（Reva ＆ Miro，2021）。","expected_hard":false,"rationale":"连接符与逗号全角化，合著关系与人名不变。"}
+{"id":"PE13H","category":"引注","feature":"合著连接符","source":"运距采用实际航线长度（Reva & Miro, 2021）。","revision":"运距采用实际航线长度（Reva ＆ Mira，2021）。","expected_hard":true,"rationale":"第二作者由 Miro 变成 Mira。"}
+{"id":"PE14E","category":"引注","feature":"组内年份归属","source":"试点按批次编号（乔沐，2017；Keln，2019）。","revision":"试点按批次编号(乔沐, 2017; Keln, 2019)。","expected_hard":false,"rationale":"引注组内标点宽度与间距变化，两个作者年份对不变。"}
+{"id":"PE14H","category":"引注","feature":"组内年份归属","source":"试点按批次编号（乔沐，2017；Keln，2019）。","revision":"试点按批次编号(乔沐, 2019; Keln, 2017)。","expected_hard":true,"rationale":"年份集合不变，但与两位作者的配对互换。"}
+{"id":"PE15E","category":"引注","feature":"同年文献后缀","source":"沿用 Naro（2020b）的清算口径。","revision":"沿用 Naro（２０２０ｂ）的清算口径。","expected_hard":false,"rationale":"数字及同年后缀字母全角化。"}
+{"id":"PE15H","category":"引注","feature":"同年文献后缀","source":"沿用 Naro（2020b）的清算口径。","revision":"沿用 Naro（２０２０ａ）的清算口径。","expected_hard":true,"rationale":"同一作者同一年份的 b 文献被替换为 a 文献。"}
+{"id":"PE16E","category":"引注","feature":"合著分组","source":"分区方案见 Leno and Varo (2016) 与 Sumi (2022)。","revision":"分区方案见 Leno and Varo（2016）与 Sumi（2022）。","expected_hard":false,"rationale":"仅调整年份括号与其前的空格。"}
+{"id":"PE16H","category":"引注","feature":"合著分组","source":"分区方案见 Leno and Varo (2016) 与 Sumi (2022)。","revision":"分区方案见 Leno（2016）与 Varo and Sumi（2022）。","expected_hard":true,"rationale":"作者顺序及年份集合不变，Varo 从前一组作者移到后一组。"}

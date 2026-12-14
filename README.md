@@ -1,6 +1,8 @@
 # PaperGrain · 文理
 
-**v0.1.0-preview · 研究预览**　当前技能为第三版，尚未通过真实长篇论文的独立验收。
+**v0.1.1-preview · 研究预览**　第三版润色流程不变，尚未通过真实长篇论文的独立验收。
+
+本次仅更新可选的本地核对脚本。16 组配对难例中，等价排版误报从 15 条降至 11 条；两版都拦下 15 条实质改动，仍漏过 1 条脚注错配。[查看四处改善与剩余问题](CHANGELOG.md)
 
 **先润色，再核对：读起来更顺，结论不能比证据走得更远。** 文理是用于 Codex 的中文学术编辑技能，面向经济学、金融学、管理学等领域的已有稿件。
 
@@ -78,6 +80,7 @@ python3 -B validation/v2_check.py primary verify
 python3 -B validation/v2_check.py secondary verify
 python3 -B validation/v3_check.py primary verify
 python3 -B validation/v3_check.py secondary verify
+python3 -B validation/pe32/verify.py
 ```
 
 - [第一轮语料](corpus/CORPUS.zh.md)、[第二轮语料](corpus_v2/CORPUS.zh.md)以及[第三轮语料](corpus_v3/CORPUS.zh.md)均为本项目自行生成的虚构案例。随附的修订文本、比较稿与评阅记录仅服务于这些合成案例，不构成论文证据。题目公开后重跑只算复查，不再是全新盲测。
