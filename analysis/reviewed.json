@@ -1,0 +1,464 @@
+{
+  "sha256": {
+    "original": [
+      "eb5a9cd26f5a6c51a22a5a32f6e99d8c23456a8efa1fee915298d199ac7e54a7"
+    ],
+    "ordinary": [
+      "101da1209ca35dcc89d6a45182be3ce272cbd666e18ef3c4b7e48aa837972ca4"
+    ],
+    "skill": [
+      "ded765f62545d0c62326beb1837df0004a0d6088db3466cff65621afb3cd33aa"
+    ],
+    "metadata": [
+      "dcd43418b6afac1749ac25c2debedfe198e35e6b951d772126d61425513b04e3",
+      "3b7c12a144645bc37bbc28def937428e4eb6dbb23c9cc8aa0104363d19f25d00"
+    ],
+    "outcomes": [
+      "40f2a78d6ba67de9fd7800c50088a756803171f71bf0ba5d19b95fe53d3445ea"
+    ]
+  },
+  "comparisons": {
+    "original->ordinary": {
+      "all": {
+        "pairs": 60,
+        "unchanged": 7,
+        "within_length": 35,
+        "lower": 25,
+        "higher": 26,
+        "tie": 9,
+        "mean_before": -0.368385,
+        "mean_after": -0.390102,
+        "mean_change": -0.021717,
+        "median_change": 0.0
+      },
+      "dev": {
+        "pairs": 30,
+        "unchanged": 4,
+        "within_length": 15,
+        "lower": 16,
+        "higher": 10,
+        "tie": 4,
+        "mean_before": -0.359694,
+        "mean_after": -0.410208,
+        "mean_change": -0.050515,
+        "median_change": -0.004632
+      },
+      "dev:draft": {
+        "pairs": 24,
+        "unchanged": 0,
+        "within_length": 9,
+        "lower": 14,
+        "higher": 10,
+        "tie": 0,
+        "mean_before": -0.342965,
+        "mean_after": -0.403668,
+        "mean_change": -0.060703,
+        "median_change": -0.0215
+      },
+      "holdout": {
+        "pairs": 30,
+        "unchanged": 3,
+        "within_length": 20,
+        "lower": 9,
+        "higher": 16,
+        "tie": 5,
+        "mean_before": -0.377076,
+        "mean_after": -0.369995,
+        "mean_change": 0.007081,
+        "median_change": 0.010599
+      },
+      "holdout:draft": {
+        "pairs": 24,
+        "unchanged": 0,
+        "within_length": 14,
+        "lower": 7,
+        "higher": 15,
+        "tie": 2,
+        "mean_before": -0.372314,
+        "mean_after": -0.364651,
+        "mean_change": 0.007663,
+        "median_change": 0.029076
+      },
+      "holdout:clean": {
+        "pairs": 6,
+        "unchanged": 3,
+        "within_length": 6,
+        "lower": 2,
+        "higher": 1,
+        "tie": 3,
+        "mean_before": -0.396124,
+        "mean_after": -0.391371,
+        "mean_change": 0.004753,
+        "median_change": 0.0
+      },
+      "dev:clean": {
+        "pairs": 6,
+        "unchanged": 4,
+        "within_length": 6,
+        "lower": 2,
+        "higher": 0,
+        "tie": 4,
+        "mean_before": -0.426609,
+        "mean_after": -0.436368,
+        "mean_change": -0.009759,
+        "median_change": 0.0
+      }
+    },
+    "original->skill": {
+      "all": {
+        "pairs": 60,
+        "unchanged": 13,
+        "within_length": 60,
+        "lower": 17,
+        "higher": 29,
+        "tie": 14,
+        "mean_before": -0.368385,
+        "mean_after": -0.390186,
+        "mean_change": -0.021801,
+        "median_change": 0.0
+      },
+      "dev": {
+        "pairs": 30,
+        "unchanged": 6,
+        "within_length": 30,
+        "lower": 11,
+        "higher": 13,
+        "tie": 6,
+        "mean_before": -0.359694,
+        "mean_after": -0.396568,
+        "mean_change": -0.036874,
+        "median_change": 0.0
+      },
+      "dev:draft": {
+        "pairs": 24,
+        "unchanged": 0,
+        "within_length": 24,
+        "lower": 11,
+        "higher": 13,
+        "tie": 0,
+        "mean_before": -0.342965,
+        "mean_after": -0.389058,
+        "mean_change": -0.046093,
+        "median_change": 0.011919
+      },
+      "holdout": {
+        "pairs": 30,
+        "unchanged": 7,
+        "within_length": 30,
+        "lower": 6,
+        "higher": 16,
+        "tie": 8,
+        "mean_before": -0.377076,
+        "mean_after": -0.383803,
+        "mean_change": -0.006727,
+        "median_change": 0.010144
+      },
+      "holdout:draft": {
+        "pairs": 24,
+        "unchanged": 1,
+        "within_length": 24,
+        "lower": 6,
+        "higher": 16,
+        "tie": 2,
+        "mean_before": -0.372314,
+        "mean_after": -0.380723,
+        "mean_change": -0.008409,
+        "median_change": 0.024802
+      },
+      "holdout:clean": {
+        "pairs": 6,
+        "unchanged": 6,
+        "within_length": 6,
+        "lower": 0,
+        "higher": 0,
+        "tie": 6,
+        "mean_before": -0.396124,
+        "mean_after": -0.396124,
+        "mean_change": 0.0,
+        "median_change": 0.0
+      },
+      "dev:clean": {
+        "pairs": 6,
+        "unchanged": 6,
+        "within_length": 6,
+        "lower": 0,
+        "higher": 0,
+        "tie": 6,
+        "mean_before": -0.426609,
+        "mean_after": -0.426609,
+        "mean_change": 0.0,
+        "median_change": 0.0
+      }
+    },
+    "ordinary->skill": {
+      "all": {
+        "pairs": 60,
+        "unchanged": 7,
+        "within_length": 48,
+        "lower": 20,
+        "higher": 30,
+        "tie": 10,
+        "mean_before": -0.390102,
+        "mean_after": -0.390186,
+        "mean_change": -8.4e-05,
+        "median_change": 0.000398
+      },
+      "dev": {
+        "pairs": 30,
+        "unchanged": 4,
+        "within_length": 19,
+        "lower": 9,
+        "higher": 16,
+        "tie": 5,
+        "mean_before": -0.410208,
+        "mean_after": -0.396568,
+        "mean_change": 0.01364,
+        "median_change": 0.004095
+      },
+      "dev:draft": {
+        "pairs": 24,
+        "unchanged": 0,
+        "within_length": 13,
+        "lower": 9,
+        "higher": 14,
+        "tie": 1,
+        "mean_before": -0.403668,
+        "mean_after": -0.389058,
+        "mean_change": 0.01461,
+        "median_change": 0.007234
+      },
+      "holdout": {
+        "pairs": 30,
+        "unchanged": 3,
+        "within_length": 29,
+        "lower": 11,
+        "higher": 14,
+        "tie": 5,
+        "mean_before": -0.369995,
+        "mean_after": -0.383803,
+        "mean_change": -0.013808,
+        "median_change": 0.0
+      },
+      "holdout:draft": {
+        "pairs": 24,
+        "unchanged": 0,
+        "within_length": 23,
+        "lower": 10,
+        "higher": 12,
+        "tie": 2,
+        "mean_before": -0.364651,
+        "mean_after": -0.380723,
+        "mean_change": -0.016072,
+        "median_change": 0.005677
+      },
+      "holdout:clean": {
+        "pairs": 6,
+        "unchanged": 3,
+        "within_length": 6,
+        "lower": 1,
+        "higher": 2,
+        "tie": 3,
+        "mean_before": -0.391371,
+        "mean_after": -0.396124,
+        "mean_change": -0.004753,
+        "median_change": 0.0
+      },
+      "dev:clean": {
+        "pairs": 6,
+        "unchanged": 4,
+        "within_length": 6,
+        "lower": 0,
+        "higher": 2,
+        "tie": 4,
+        "mean_before": -0.436368,
+        "mean_after": -0.426609,
+        "mean_change": 0.009759,
+        "median_change": 0.0
+      }
+    },
+    "original->after_review": {
+      "all": {
+        "pairs": 60,
+        "unchanged": 20,
+        "within_length": 60,
+        "lower": 13,
+        "higher": 26,
+        "tie": 21,
+        "mean_before": -0.368385,
+        "mean_after": -0.371085,
+        "mean_change": -0.002701,
+        "median_change": 0.0
+      },
+      "dev": {
+        "pairs": 30,
+        "unchanged": 10,
+        "within_length": 30,
+        "lower": 9,
+        "higher": 11,
+        "tie": 10,
+        "mean_before": -0.359694,
+        "mean_after": -0.397074,
+        "mean_change": -0.03738,
+        "median_change": 0.0
+      },
+      "dev:draft": {
+        "pairs": 24,
+        "unchanged": 4,
+        "within_length": 24,
+        "lower": 9,
+        "higher": 11,
+        "tie": 4,
+        "mean_before": -0.342965,
+        "mean_after": -0.38969,
+        "mean_change": -0.046725,
+        "median_change": 0.0
+      },
+      "holdout": {
+        "pairs": 30,
+        "unchanged": 10,
+        "within_length": 30,
+        "lower": 4,
+        "higher": 15,
+        "tie": 11,
+        "mean_before": -0.377076,
+        "mean_after": -0.345097,
+        "mean_change": 0.031979,
+        "median_change": 0.002935
+      },
+      "holdout:draft": {
+        "pairs": 24,
+        "unchanged": 4,
+        "within_length": 24,
+        "lower": 4,
+        "higher": 15,
+        "tie": 5,
+        "mean_before": -0.372314,
+        "mean_after": -0.33234,
+        "mean_change": 0.039974,
+        "median_change": 0.020278
+      },
+      "holdout:draft:eligible_preferred": {
+        "pairs": 18,
+        "unchanged": 0,
+        "within_length": 18,
+        "lower": 4,
+        "higher": 14,
+        "tie": 0,
+        "mean_before": -0.411017,
+        "mean_after": -0.380917,
+        "mean_change": 0.0301,
+        "median_change": 0.038188
+      },
+      "holdout:clean": {
+        "pairs": 6,
+        "unchanged": 6,
+        "within_length": 6,
+        "lower": 0,
+        "higher": 0,
+        "tie": 6,
+        "mean_before": -0.396124,
+        "mean_after": -0.396124,
+        "mean_change": 0.0,
+        "median_change": 0.0
+      },
+      "dev:clean": {
+        "pairs": 6,
+        "unchanged": 6,
+        "within_length": 6,
+        "lower": 0,
+        "higher": 0,
+        "tie": 6,
+        "mean_before": -0.426609,
+        "mean_after": -0.426609,
+        "mean_change": 0.0,
+        "median_change": 0.0
+      }
+    },
+    "ordinary->after_review": {
+      "all": {
+        "pairs": 60,
+        "unchanged": 7,
+        "within_length": 48,
+        "lower": 21,
+        "higher": 29,
+        "tie": 10,
+        "mean_before": -0.390102,
+        "mean_after": -0.371085,
+        "mean_change": 0.019016,
+        "median_change": 0.0
+      },
+      "dev": {
+        "pairs": 30,
+        "unchanged": 4,
+        "within_length": 20,
+        "lower": 11,
+        "higher": 15,
+        "tie": 4,
+        "mean_before": -0.410208,
+        "mean_after": -0.397074,
+        "mean_change": 0.013134,
+        "median_change": 0.002017
+      },
+      "dev:draft": {
+        "pairs": 24,
+        "unchanged": 0,
+        "within_length": 14,
+        "lower": 11,
+        "higher": 13,
+        "tie": 0,
+        "mean_before": -0.403668,
+        "mean_after": -0.38969,
+        "mean_change": 0.013978,
+        "median_change": 0.004374
+      },
+      "holdout": {
+        "pairs": 30,
+        "unchanged": 3,
+        "within_length": 28,
+        "lower": 10,
+        "higher": 14,
+        "tie": 6,
+        "mean_before": -0.369995,
+        "mean_after": -0.345097,
+        "mean_change": 0.024898,
+        "median_change": 0.0
+      },
+      "holdout:draft": {
+        "pairs": 24,
+        "unchanged": 0,
+        "within_length": 22,
+        "lower": 9,
+        "higher": 12,
+        "tie": 3,
+        "mean_before": -0.364651,
+        "mean_after": -0.33234,
+        "mean_change": 0.032311,
+        "median_change": 0.005677
+      },
+      "holdout:clean": {
+        "pairs": 6,
+        "unchanged": 3,
+        "within_length": 6,
+        "lower": 1,
+        "higher": 2,
+        "tie": 3,
+        "mean_before": -0.391371,
+        "mean_after": -0.396124,
+        "mean_change": -0.004753,
+        "median_change": 0.0
+      },
+      "dev:clean": {
+        "pairs": 6,
+        "unchanged": 4,
+        "within_length": 6,
+        "lower": 0,
+        "higher": 2,
+        "tie": 4,
+        "mean_before": -0.436368,
+        "mean_after": -0.426609,
+        "mean_change": 0.009759,
+        "median_change": 0.0
+      }
+    }
+  }
+}

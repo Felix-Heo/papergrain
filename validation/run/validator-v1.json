@@ -1,0 +1,1052 @@
+{
+  "tool": "7891029badbc7176a6327fe47ae898928e1c2416ef5b8372f06a66fa5e235dc5",
+  "skill": {
+    "plain": {
+      "clean": 32,
+      "review": 28
+    },
+    "with_terms": {
+      "clean": 28,
+      "blocked": 6,
+      "review": 26
+    },
+    "cases": [
+      {
+        "id": "0002",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0045",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0047",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "blocked",
+        "rules": []
+      },
+      {
+        "id": "0057",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "review",
+        "rules": []
+      },
+      {
+        "id": "0014",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0011",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0046",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation",
+          "inference"
+        ]
+      },
+      {
+        "id": "0054",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0050",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "negation",
+          "scope"
+        ]
+      },
+      {
+        "id": "0009",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0033",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0019",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0055",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0043",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0051",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "blocked",
+        "rules": []
+      },
+      {
+        "id": "0048",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0060",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0025",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0056",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0058",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0027",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0015",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation",
+          "scope"
+        ]
+      },
+      {
+        "id": "0044",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0007",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0038",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "scope"
+        ]
+      },
+      {
+        "id": "0024",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "design",
+          "scope"
+        ]
+      },
+      {
+        "id": "0008",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation",
+          "inference"
+        ]
+      },
+      {
+        "id": "0042",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0022",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0037",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0001",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0016",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "blocked",
+        "rules": []
+      },
+      {
+        "id": "0040",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference",
+          "scope"
+        ]
+      },
+      {
+        "id": "0020",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0023",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0017",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0036",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0026",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0034",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0035",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0004",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0031",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0028",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0003",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0049",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0005",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0039",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0012",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0010",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation",
+          "scope"
+        ]
+      },
+      {
+        "id": "0006",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0059",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0041",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0032",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0021",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0018",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0053",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0030",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0013",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0052",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation",
+          "inference"
+        ]
+      },
+      {
+        "id": "0029",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "scope"
+        ]
+      }
+    ]
+  },
+  "ordinary": {
+    "plain": {
+      "review": 45,
+      "clean": 15
+    },
+    "with_terms": {
+      "review": 38,
+      "clean": 14,
+      "blocked": 8
+    },
+    "cases": [
+      {
+        "id": "0002",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0045",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0047",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0057",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0014",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "inference"
+        ]
+      },
+      {
+        "id": "0011",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0046",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0054",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0050",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0009",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0033",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "direction"
+        ]
+      },
+      {
+        "id": "0019",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "negation"
+        ]
+      },
+      {
+        "id": "0055",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0043",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0051",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0048",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "scope"
+        ]
+      },
+      {
+        "id": "0060",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "role"
+        ]
+      },
+      {
+        "id": "0025",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0056",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0058",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0027",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "design"
+        ]
+      },
+      {
+        "id": "0015",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0044",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0007",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0038",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0024",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "negation",
+          "design",
+          "scope"
+        ]
+      },
+      {
+        "id": "0008",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "negation",
+          "inference"
+        ]
+      },
+      {
+        "id": "0042",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0022",
+        "split": "dev",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "negation",
+          "scope"
+        ]
+      },
+      {
+        "id": "0037",
+        "split": "dev",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0001",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "direction"
+        ]
+      },
+      {
+        "id": "0016",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0040",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "inference"
+        ]
+      },
+      {
+        "id": "0020",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation"
+        ]
+      },
+      {
+        "id": "0023",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0017",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "inference",
+          "direction"
+        ]
+      },
+      {
+        "id": "0036",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0026",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "blocked",
+        "rules": []
+      },
+      {
+        "id": "0034",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0035",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "negation",
+          "inference"
+        ]
+      },
+      {
+        "id": "0004",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0031",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "negation",
+          "scope"
+        ]
+      },
+      {
+        "id": "0028",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "negation"
+        ]
+      },
+      {
+        "id": "0003",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0049",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length"
+        ]
+      },
+      {
+        "id": "0005",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0039",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "negation",
+          "design"
+        ]
+      },
+      {
+        "id": "0012",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "negation",
+          "inference",
+          "direction"
+        ]
+      },
+      {
+        "id": "0010",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "scope"
+        ]
+      },
+      {
+        "id": "0006",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0059",
+        "split": "holdout",
+        "plain": "clean",
+        "with_terms": "clean",
+        "rules": []
+      },
+      {
+        "id": "0041",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference",
+          "direction"
+        ]
+      },
+      {
+        "id": "0032",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "inference"
+        ]
+      },
+      {
+        "id": "0021",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0018",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference"
+        ]
+      },
+      {
+        "id": "0053",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "inference",
+          "scope"
+        ]
+      },
+      {
+        "id": "0030",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "length",
+          "negation"
+        ]
+      },
+      {
+        "id": "0013",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "negation"
+        ]
+      },
+      {
+        "id": "0052",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "review",
+        "rules": [
+          "length",
+          "negation",
+          "inference"
+        ]
+      },
+      {
+        "id": "0029",
+        "split": "holdout",
+        "plain": "review",
+        "with_terms": "blocked",
+        "rules": [
+          "direction",
+          "scope"
+        ]
+      }
+    ]
+  }
+}

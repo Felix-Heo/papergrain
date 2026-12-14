@@ -1,0 +1,48 @@
+{
+  "sample": {
+    "human": 12,
+    "generated": 12
+  },
+  "not_edited_excluded": {
+    "human": 7,
+    "generated": 6
+  },
+  "summary": {
+    "all": {
+      "pairs": 11,
+      "unchanged": 0,
+      "within_length": 11,
+      "lower": 4,
+      "higher": 7,
+      "tie": 0,
+      "mean_before": 0.092942,
+      "mean_after": 0.021969,
+      "mean_change": -0.070973,
+      "median_change": 0.011926
+    },
+    "source:generated": {
+      "pairs": 6,
+      "unchanged": 0,
+      "within_length": 6,
+      "lower": 2,
+      "higher": 4,
+      "tie": 0,
+      "mean_before": 0.517088,
+      "mean_after": 0.491728,
+      "mean_change": -0.02536,
+      "median_change": 0.023122
+    },
+    "source:human": {
+      "pairs": 5,
+      "unchanged": 0,
+      "within_length": 5,
+      "lower": 2,
+      "higher": 3,
+      "tie": 0,
+      "mean_before": -0.416032,
+      "mean_after": -0.541742,
+      "mean_change": -0.125709,
+      "median_change": 0.002101
+    }
+  }
+}

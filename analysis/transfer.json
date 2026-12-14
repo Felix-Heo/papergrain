@@ -1,0 +1,50 @@
+{
+  "finance": {
+    "raw_rows": 689,
+    "nonempty_human": 1560,
+    "nonempty_machine": 1983,
+    "distinct_questions": 688,
+    "at_least_80": {
+      "questions": 427,
+      "pairs": 1724,
+      "question_weighted_rank": 0.892096
+    },
+    "at_least_80_and_similar_length": {
+      "questions": 101,
+      "pairs": 170,
+      "question_weighted_rank": 0.943358
+    }
+  },
+  "open_qa": {
+    "raw_rows": 3293,
+    "nonempty_human": 7362,
+    "nonempty_machine": 3991,
+    "distinct_questions": 3292,
+    "at_least_80": {
+      "questions": 2363,
+      "pairs": 5778,
+      "question_weighted_rank": 0.673591
+    },
+    "at_least_80_and_similar_length": {
+      "questions": 301,
+      "pairs": 461,
+      "question_weighted_rank": 0.698782
+    }
+  },
+  "psychology": {
+    "raw_rows": 1099,
+    "nonempty_human": 5220,
+    "nonempty_machine": 1099,
+    "distinct_questions": 1098,
+    "at_least_80": {
+      "questions": 1049,
+      "pairs": 4078,
+      "question_weighted_rank": 0.667454
+    },
+    "at_least_80_and_similar_length": {
+      "questions": 254,
+      "pairs": 313,
+      "question_weighted_rank": 0.700787
+    }
+  }
+}

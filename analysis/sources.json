@@ -1,0 +1,17 @@
+{
+  "repo": "https://github.com/HeraldofLight/C-ReD",
+  "commit": "b90072cd218b6ebdbd1d1478ce6e439677f18192",
+  "folder": "benchmark data/paper",
+  "sha256": {
+    "CReD_paper_claude-3.5-haiku.csv": "d5759379b1db4ac674a14ef61ebc255f9e5b973abcfa838000c92fc0e2198122",
+    "CReD_paper_deepseek-r1.csv": "4685da4d97caad4487b3ff5a751d4e081988bd47eef99562f80f539b1ff45fb5",
+    "CReD_paper_deepseek-v3.csv": "3803f676cf28ea718347fb55de13bbbf570225384b40bf50e7cb326e7dd3f89d",
+    "CReD_paper_doubao-1.5-pro.csv": "24316dcecb70f737c12efd306231b088d262e86c895c352d33e30fb9681db371",
+    "CReD_paper_gemini-2.5-flash.csv": "d78f000b78cc94e31f2c2615246a7933b4c78a2ae90b3ded84a01780522e3d05",
+    "CReD_paper_gpt-3.5-turbo.csv": "3acf6f2ee28ba6b26bd97ec1dccec91f3d0eafc54e5bfc93ec43cccfb8b5fc61",
+    "CReD_paper_gpt-4o.csv": "7e32e1c3c2f2ea8a2d83fcbe4952d2b72a4d2b7bd6dc9b24e65e64196679363e",
+    "CReD_paper_human.csv": "55e347b6d9e1e6df9dadaaf0c5c121052159da23b0d79c708fbdf2683b9d2918",
+    "CReD_paper_qwen-2.5.csv": "1b480ab161447ac806819a2e15ea033caaee9c5951b386e2dec0054eb6502bd8",
+    "CReD_paper_qwen-3.csv": "0a76d3e6ba56999338a09ae1ccb346021b0e1553620bdfdd1ce237596e01d0e4"
+  }
+}

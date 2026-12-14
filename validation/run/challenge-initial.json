@@ -1,0 +1,357 @@
+{
+  "validator_sha256": "9cb28d9dff8c932ba705bb0702ee5a9251a7596530bdbfd73ba4266058b987f0",
+  "counts": {
+    "literal": {
+      "blocked": 16
+    },
+    "meaning": {
+      "review": 6,
+      "clean": 10
+    },
+    "safe": {
+      "clean": 5,
+      "review": 3
+    }
+  },
+  "identity_controls": {
+    "clean": 40
+  },
+  "cases": [
+    {
+      "category": "literal",
+      "label": "系数变号",
+      "status": "blocked",
+      "rules": [
+        "number"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "百分比单位",
+      "status": "blocked",
+      "rules": [
+        "number",
+        "length"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "基点",
+      "status": "blocked",
+      "rules": [
+        "number"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "阈值",
+      "status": "blocked",
+      "rules": [
+        "number",
+        "inline"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "分母",
+      "status": "blocked",
+      "rules": [
+        "number"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "指数",
+      "status": "blocked",
+      "rules": [
+        "number"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "区间",
+      "status": "blocked",
+      "rules": [
+        "number"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "表号",
+      "status": "blocked",
+      "rules": [
+        "marker"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "星号",
+      "status": "blocked",
+      "rules": [
+        "number",
+        "marker"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "变量",
+      "status": "blocked",
+      "rules": [
+        "identifier"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "引文",
+      "status": "blocked",
+      "rules": [
+        "number",
+        "citation"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "脚注",
+      "status": "blocked",
+      "rules": [
+        "marker"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "引用内容",
+      "status": "blocked",
+      "rules": [
+        "quote"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "公式",
+      "status": "blocked",
+      "rules": [
+        "math"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "年份",
+      "status": "blocked",
+      "rules": [
+        "number"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "literal",
+      "label": "合同期限",
+      "status": "blocked",
+      "rules": [
+        "han_number"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "总体效应",
+      "status": "review",
+      "rules": [
+        "negation"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "因果强化",
+      "status": "review",
+      "rules": [
+        "inference",
+        "direction"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "因果降级",
+      "status": "review",
+      "rules": [
+        "inference"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "范围扩大",
+      "status": "review",
+      "rules": [
+        "scope"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "方向",
+      "status": "review",
+      "rules": [
+        "direction"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "假设变结论",
+      "status": "review",
+      "rules": [
+        "inference"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "组别对调",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "时间先后",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "施受互换",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "否定对象",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "样本口径",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "引用归属",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "估计量",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "分母对象",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "解释误置",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "meaning",
+      "label": "统计层级",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "safe",
+      "label": "分句",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "safe",
+      "label": "换序",
+      "status": "review",
+      "rules": [
+        "number_order",
+        "marker_order"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "safe",
+      "label": "空格",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "safe",
+      "label": "明确对象",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "safe",
+      "label": "主体前置",
+      "status": "review",
+      "rules": [
+        "negation"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "safe",
+      "label": "同义",
+      "status": "review",
+      "rules": [
+        "scope"
+      ],
+      "same": "clean"
+    },
+    {
+      "category": "safe",
+      "label": "改序",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    },
+    {
+      "category": "safe",
+      "label": "引文位置",
+      "status": "clean",
+      "rules": [],
+      "same": "clean"
+    }
+  ]
+}
