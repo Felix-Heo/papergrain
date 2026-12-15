@@ -1,0 +1,37 @@
+name: PaperGrain validation
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+
+      # Use the runner's Python 3.12 and standard library only.
+      - name: Unit tests
+        shell: bash
+        run: |
+          python3 -B -m unittest discover -s tests
+          python3 -B -m unittest discover -s analysis
+          python3 -B -m unittest discover -s validation
+
+      - name: Replay frozen evaluations
+        shell: bash
+        run: |
+          python3 -B validation/audit.py verify
+          python3 -B validation/paired_extra.py verify
+          python3 -B validation/v2_check.py primary verify
+          python3 -B validation/v2_check.py secondary verify
+          python3 -B validation/v3_check.py primary verify
+          python3 -B validation/v3_check.py secondary verify
+          python3 -B validation/pe32/verify.py
