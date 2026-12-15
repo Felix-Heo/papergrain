@@ -18,6 +18,10 @@ python3 scripts/check_revision.py 原稿.txt 修订稿.txt --term "工具变量"
 
 `--json` 返回一个对象。比对结果含 `exit_code`、`status`、`lengths`、`findings`、`note`。每项告警包含 `rule`、`severity` 和 `message`；硬约束的 `missing`、`added` 是减少和新增的字串及次数。相同变化可能同时触发多条规则，不应把告警数解释为错误数。输入错误对象只有 `exit_code`、`status` 和 `error`；命令行参数写法错误由 argparse 另行输出到标准错误。
 
+### 输出编码
+
+原稿、修订稿都按 UTF-8 读取。若命令行或重定向管道使用 GBK 等非 UTF-8 编码，`--json` 会用标准 JSON 转义保留中文和数学符号，解析后的内容及退出码不变。普通文本只对当前编码无法显示的字符使用反斜杠转义，例如数学负号 `−` 可能显示为 `\u2212`。需要直接查看这些字符时，可在支持 UTF-8 的终端使用 `python3 -X utf8`（Windows：`py -3 -X utf8`）运行脚本，并检查是否设置了 `PYTHONIOENCODING`。
+
 ## 哪些信息能核对
 
 从 v0.1.1-preview 起，脚本在已经识别出的数值、区间和部分引注内，允许某些全角与半角标点、百分号和分隔符旁的空格变动。它不对全文统一转换字符，也不把不同的数值精度或单位视为相同。若要求原样保留，仍可使用 `--term`。[配对难例及限制](CHANGELOG.md)

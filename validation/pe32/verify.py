@@ -7,12 +7,11 @@ import sys
 from tempfile import TemporaryDirectory
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
 OLD = HERE.parent / "v3"
 TOOLS = {
     "v3": (OLD / "frozen/scripts/check_revision.py",
            "7891029badbc7176a6327fe47ae898928e1c2416ef5b8372f06a66fa5e235dc5"),
-    "A": (ROOT / "academic-prose-edit/scripts/check_revision.py",
+    "A": (HERE / "frozen/check_revision.py",
           "84aa711035ce36cd9201e99d0629192fb50ac98f8b8f7b86d797b418e43aabe3"),
 }
 FIXTURES = {

@@ -230,7 +230,14 @@ def main():
         result = compare(*texts, terms=args.term)
     except (OSError, ValueError) as error:
         result = {"status": "input_error", "exit_code": 2, "error": str(error)}
-    print(json.dumps(result, ensure_ascii=False) if args.json else human(result))
+    # A pipe can inherit a legacy encoding even on a Unicode-capable terminal.
+    # Escape in JSON itself so non-BMP symbols remain valid JSON surrogate pairs.
+    encoding = getattr(sys.stdout, "encoding", None) or "utf-8"
+    if args.json:
+        print(json.dumps(result, ensure_ascii=encoding.lower() != "utf-8"))
+    else:
+        text = human(result)
+        print(text.encode(encoding, "backslashreplace").decode(encoding))
     return result["exit_code"]
 
 

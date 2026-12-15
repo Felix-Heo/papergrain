@@ -59,6 +59,6 @@ E＝等价改写，不应硬拦；H＝实质变化，应硬拦。括号内为命
 在仓库根目录执行 `python3 -B validation/pe32/verify.py`（Python 3.10+）。脚本核对[题目](cases.jsonl)、[原始方案](DESIGN.md)、[原始记录](raw.jsonl)和两份核对工具的 SHA-256，再在临时目录逐例运行 64 次。输入按 UTF-8 原样编码，不追加换行，不传术语。每次比较退出码和完整 JSON 结果，不重新出题或评分。
 
 - v3：[首个预览版核对脚本](../v3/frozen/scripts/check_revision.py)，SHA-256 `7891029badbc7176a6327fe47ae898928e1c2416ef5b8372f06a66fa5e235dc5`。
-- A：[本版的可选核对脚本](../../academic-prose-edit/scripts/check_revision.py)，SHA-256 `84aa711035ce36cd9201e99d0629192fb50ac98f8b8f7b86d797b418e43aabe3`。
+- A：[v0.1.1-preview 的核对脚本快照](frozen/check_revision.py)，SHA-256 `84aa711035ce36cd9201e99d0629192fb50ac98f8b8f7b86d797b418e43aabe3`。
 
 题目公开后的再次运行只算复核。本组题有意集中于容易误报的情况，不是普通论文样本。

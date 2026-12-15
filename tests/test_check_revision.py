@@ -2,6 +2,7 @@
 import hashlib
 import importlib.util
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -229,6 +230,42 @@ class CommandLineTests(unittest.TestCase):
             self.assertEqual(json.loads(result.stdout)["status"], "input_error")
         self.right.unlink()
         self.assertEqual(json.loads(self.run_cli("--json").stdout)["status"], "input_error")
+
+    def test_json_survives_legacy_pipes(self):
+        # U+2212 is absent from GBK. A non-BMP term also rules out the invalid
+        # JSON escape that a generic backslashreplace error handler would emit.
+        source = "变量𝛽的估计值为−0.14。"
+        self.left.write_text(source, encoding="utf-8")
+        for revision, status, code in [
+            (source, "clean", 0),
+            ("变量𝛽的估计值为−0.14。补充说明。", "review", 1),
+            ("变量β的估计值为−0.16。", "blocked", 2),
+            ("", "input_error", 2),
+        ]:
+            self.right.write_text(revision, encoding="utf-8")
+            for enc in ("utf-8", "gbk", "cp1252", "ascii"):
+                with self.subTest(enc=enc, status=status):
+                    p = subprocess.run(
+                        [sys.executable, "-B", str(SCRIPT), self.left, self.right,
+                         "--term", "𝛽", "--json"],
+                        env={**os.environ, "PYTHONIOENCODING": enc},
+                        capture_output=True, timeout=10)
+                    self.assertEqual(p.stderr, b"")
+                    self.assertEqual(p.returncode, code)
+                    result = json.loads(p.stdout.decode("utf-8"))
+                    self.assertEqual((result["status"], result["exit_code"]), (status, code))
+                    if revision:
+                        self.assertEqual(result, compare(source, revision, ["𝛽"]))
+
+    def test_human_preserves_gbk_text_and_escapes_unavailable_minus(self):
+        self.right.write_text("数据为−12万元。", encoding="utf-8")
+        p = subprocess.run(
+            [sys.executable, "-B", str(SCRIPT), self.left, self.right],
+            env={**os.environ, "PYTHONIOENCODING": "gbk"},
+            capture_output=True, timeout=10)
+        self.assertEqual(p.stderr, b"")
+        self.assertEqual(p.returncode, 2)
+        self.assertIn(r"\u221212万元", p.stdout.decode("gbk"))
 
 
 if __name__ == "__main__":
