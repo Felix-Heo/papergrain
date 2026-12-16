@@ -64,6 +64,43 @@ class AcademicChecks(unittest.TestCase):
         ]:
             self.expect_block("number", a, b)
 
+    def test_chinese_decimal_and_basis_points_retain_the_entire_literal(self):
+        for old, new in [
+            ("百分之二点五", "百分之二点六"),
+            ("一点五个百分点", "二点五个百分点"),
+            ("十个基点", "六个基点"),
+            ("二点三万元", "四点三万元"),
+            ("二点三万元", "二点三亿元"),
+            ("兩點五億美元", "兩點六億美元"),
+            ("一點五個百分點", "二點五個百分點"),
+            ("十個基點", "十一个基点"),
+            ("千分之零点二", "万分之零点二"),
+            ("百分之二点五〇", "百分之二点五"),
+            ("负百分之二点五", "百分之二点五"),
+            ("负两点三个基点", "两点三个基点"),
+            ("二点五％", "三点五％"),
+            ("一点五月", "二点五月"),
+        ]:
+            self.expect_block("han_number", f"估计值为{old}。", f"估计值为{new}。")
+            x = next(f for f in compare(f"估计值为{old}。", f"估计值为{new}。")["findings"]
+                     if f["rule"] == "han_number")
+            self.assertEqual(x["missing"], {old: 1})
+            self.assertEqual(x["added"], {new: 1})
+
+    def test_chinese_decimal_keeps_occurrences_but_does_not_guess_unmarked_values(self):
+        result = compare("甲组为百分之二点五，乙组为百分之二点五。",
+                         "甲乙两组均为百分之二点五。")
+        x = next(f for f in result["findings"] if f["rule"] == "han_number")
+        self.assertEqual(x["missing"], {"百分之二点五": 1})
+        self.assertEqual(x["added"], {})
+        for left, right in [
+            ("记下两点疑问，然后复核。", "记下三点疑问，然后复核。"),
+            ("讨论安排在两点五分开始。", "讨论安排在三点五分开始。"),
+            ("详见三点二小节。", "详见三点三小节。"),
+            ("持有两点三万元资产。", "资产余额为两点三万元。"),
+        ]:
+            self.assertNotIn("han_number", rules(compare(left, right)))
+
     def test_numeric_mutation_grid(self):
         # A Cartesian product is a regression stress test, not a statistical sample.
         for sign in ("+", "-", "−", "±"):
@@ -221,6 +258,27 @@ class CommandLineTests(unittest.TestCase):
         self.assertEqual(plain.returncode, 2)
         self.assertIn("12亿元", plain.stdout)
         self.assertEqual(json.loads(self.run_cli("--json").stdout)["status"], "blocked")
+
+    def test_chinese_decimal_and_integer_basis_points_at_cli(self):
+        for old, new in [
+            ("百分之二点五", "百分之二点六"),
+            ("一点五个百分点", "二点五个百分点"),
+            ("十个基点", "六个基点"),
+            ("二点三万元", "四点三万元"),
+        ]:
+            with self.subTest(old=old, new=new):
+                self.left.write_text(f"原报告记为{old}。", encoding="utf-8")
+                self.right.write_text(f"修订稿记为{new}。", encoding="utf-8")
+                plain = self.run_cli()
+                self.assertEqual(plain.returncode, 2)
+                self.assertIn(old, plain.stdout)
+                self.assertIn(new, plain.stdout)
+                p = self.run_cli("--json")
+                self.assertEqual((p.returncode, p.stderr), (2, ""))
+                result = json.loads(p.stdout)
+                self.assertEqual(result["status"], "blocked")
+                f = next(f for f in result["findings"] if f["rule"] == "han_number")
+                self.assertEqual((f["missing"], f["added"]), ({old: 1}, {new: 1}))
 
     def test_input_errors_return_machine_readable_result(self):
         for content in (b"", b"\xff\xfe", b"a\x00b"):

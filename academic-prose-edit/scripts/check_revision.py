@@ -23,7 +23,23 @@ VALUE = rf"(?:[<>≤≥=≠≈﹤﹥]=?\s*)?(?:(?:[¥￥$€£]|人民币|美元
 NUMBERS = re.compile(rf"{VALUE}(?:\s*(?:至|到|—+|–|−|-|~|～|－)\s*{VALUE})?")
 INTERVAL = re.compile(rf"[\[［(（]\s*{NUMBER}\s*[,，;；]\s*{NUMBER}\s*[\]］)）](?:\s*{UNIT})?")
 HAN = r"[〇零一二三四五六七八九十百千万亿两]{1,20}"
-CHINESE = re.compile(rf"{HAN}分之{HAN}|{HAN}(?:个?百分点|年|月|季度|倍|成|元|美元|欧元|人次|吨)|一半")
+# Keep the whole quantity: the integer rule would otherwise stop at 点
+# or see only the final digit plus unit. Require an explicit unit; do not
+# interpret bare expressions such as “三点二” (e.g. a section or a time).
+HAN_MAGNITUDE = r"[〇零一二三四五六七八九十百千万萬亿億两兩]{1,20}"
+HAN_DECIMAL = rf"{HAN_MAGNITUDE}[点點][〇零一二三四五六七八九]{{1,20}}"
+HAN_POINTS = r"[个個]?(?:百分[点點]|基[点點])"
+HAN_DECIMAL_UNIT = (
+    rf"(?:{HAN_POINTS}|[%％‰‱]|"
+    r"(?:[十百千万萬亿億]{1,3})?(?:人民币|人民幣|美元|[欧歐]元|港元|日元|元|人次|[吨噸])|"
+    r"年|月|季度|倍|成)"
+)
+CHINESE = re.compile(
+    rf"[负負]?[百千万萬]分之{HAN_DECIMAL}|"
+    rf"[负負]?{HAN_DECIMAL}{HAN_DECIMAL_UNIT}|"
+    rf"[负負]?{HAN_MAGNITUDE}[个個]?基[点點]|"
+    rf"{HAN}分之{HAN}|{HAN}(?:个?百分点|年|月|季度|倍|成|元|美元|欧元|人次|吨)|一半"
+)
 # Long, undelimited or uncommon expressions require extra --term anchors or manual review.
 MATH = re.compile(
     r"\\begin\{(equation\*?|align\*?|gather\*?|multline\*?)\}.*?\\end\{\1\}|"
