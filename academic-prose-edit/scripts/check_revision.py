@@ -40,6 +40,27 @@ CHINESE = re.compile(
     rf"[负負]?{HAN_MAGNITUDE}[个個]?基[点點]|"
     rf"{HAN}分之{HAN}|{HAN}(?:个?百分点|年|月|季度|倍|成|元|美元|欧元|人次|吨)|一半"
 )
+# A Chinese negative prefix may otherwise be discarded while the magnitude
+# remains identical. Flag for review, not a hard semantic assertion: “负”
+# can also be a verb. Do not treat the common compound “修正” as a sign.
+# Extend only the review heuristic, not the frozen hard-number grammar.
+HAN_SIGNED_POINTS = rf"{HAN_MAGNITUDE}{HAN_POINTS}"
+HAN_NEGATIVE = re.compile(
+    rf"(?<![担擔肩背承辜])[负負]\s*(?P<quantity>{VALUE}|{HAN_SIGNED_POINTS}|(?:{CHINESE.pattern}))"
+)
+
+
+def negative_quantities(text):
+    quantities = Counter()
+    for m in HAN_NEGATIVE.finditer(text):
+        quantity = re.sub(r"\s+", "", m.group("quantity")).replace("％", "%")
+        if re.fullmatch(HAN_SIGNED_POINTS, quantity):
+            # Common simplified/traditional point-unit spellings are equivalent
+            # for this review hint alone; hard anchors remain literal.
+            quantity = quantity.translate(str.maketrans("個點兩萬億", "个点两万亿"))
+        quantities[quantity] += 1
+    return quantities
+
 # Long, undelimited or uncommon expressions require extra --term anchors or manual review.
 MATH = re.compile(
     r"\\begin\{(equation\*?|align\*?|gather\*?|multline\*?)\}.*?\\end\{\1\}|"
@@ -199,6 +220,8 @@ def compare(source, revision, terms=()):
         for term in terms:
             if term not in source:
                 warn("term_absent", f"原文未找到指定术语：{term}")
+    if negative_quantities(source) != negative_quantities(revision):
+        warn("han_negative", "中文负号与相邻数值的组合有变化，请核对是负值还是普通动词。")
     if swapped_links(source, revision):
         warn("binding", "数值前的局部词组疑似互换，请核对各个量对应的对象。")
     if 10 * abs(m - n) > n:
