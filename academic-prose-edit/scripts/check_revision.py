@@ -163,6 +163,56 @@ def swapped_links(before, after):
     return any((y, x) in changes for x, y in changes)
 
 
+# Only compare reciprocal sign transfers between two explicit, stable labels.
+# Rewrites of the surrounding definitions and ambiguous repeated labels abstain.
+_BIND_CLAUSE = re.compile(r"(?P<label>[A-Za-z\u3400-\u9fff]{2,32})[为為]\s*(?P<amount>.+)")
+_BIND_POS = re.compile(rf"(?:{VALUE}|{HAN_SIGNED_POINTS}|{CHINESE.pattern})")
+
+def _sign_context(text):
+    # Do not split numerals at ASCII thousands separators.
+    parts = re.split(r"([。！？；;，\n])", text)
+    anchors = defaultdict(list)
+    for i in range(0, len(parts), 2):
+        m = _BIND_CLAUSE.fullmatch(parts[i].strip())
+        if not m:
+            continue
+        raw = m["amount"].strip()
+        neg = HAN_NEGATIVE.fullmatch(raw)
+        if neg:
+            raw = neg["quantity"]
+        elif not _BIND_POS.fullmatch(raw):
+            continue
+        if not re.match(r"[0-9０-９〇零一二三四五六七八九十百千万萬亿億两兩]", raw):
+            continue
+        anchors[m["label"], re.sub(r"\s+", "", raw)].append((i, bool(neg)))
+    return parts, {k:v[0] for k,v in anchors.items() if len(v) == 1}
+
+def reciprocal_sign_swap(source, revision):
+    if not all("负" in t or "負" in t for t in (source, revision)):
+        return False
+    a_parts, a = _sign_context(source)
+    b_parts, b = _sign_context(revision)
+    changed = [key for key in a.keys() & b.keys() if a[key][1] != b[key][1]]
+    if len(changed) != 2:
+        return False
+    x, y = changed
+    if x[1] != y[1] or a[x][1] == a[y][1]:
+        return False
+    # Keep the slot assigned to each label. Some tables give the first entry as
+    # profit and the second as loss; a faithful reorder can invert the two signs.
+    if any(a[k][0] != b[k][0] for k in changed):
+        return False
+    # Signed zero alone does not change the estimate. If magnitude notation is
+    # unfamiliar, abstain. Decimal-unit multipliers 万/亿 are not significant digits. Examine the mantissa, not exponents or the unit.
+    mag = re.sub(r"^(?:百分之|千分之|万分之|萬分之)", "", x[1])
+    mantissa = re.match(r"^(?:[0-9０-９,，.．]+|[〇零一二三四五六七八九十百千万萬亿億两兩点點]+)", mag)
+    if not mantissa or not re.search(r"[1-9１-９一二三四五六七八九两兩]", mantissa[0]):
+        return False
+    for k in changed:
+        a_parts[a[k][0]] = b_parts[b[k][0]] = None
+    return a_parts == b_parts
+
+
 def check_text(text):
     if not isinstance(text, str) or not text.strip() or "\x00" in text:
         raise ValueError("请输入非空的 UTF-8 纯文本，不支持二进制文件。")
@@ -222,7 +272,7 @@ def compare(source, revision, terms=()):
                 warn("term_absent", f"原文未找到指定术语：{term}")
     if negative_quantities(source) != negative_quantities(revision):
         warn("han_negative", "中文负号与相邻数值的组合有变化，请核对是负值还是普通动词。")
-    if swapped_links(source, revision):
+    if swapped_links(source, revision) or reciprocal_sign_swap(source, revision):
         warn("binding", "数值前的局部词组疑似互换，请核对各个量对应的对象。")
     if 10 * abs(m - n) > n:
         warn("length", "非空白字符数超出原稿的 90%–110%。")
