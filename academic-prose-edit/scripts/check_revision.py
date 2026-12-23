@@ -43,14 +43,23 @@ CHINESE = re.compile(
 # A Chinese negative prefix may otherwise be discarded while the magnitude
 # remains identical. Flag for review, not a hard semantic assertion: “负”
 # can also be a verb. Do not treat the common compound “修正” as a sign.
+# Extend only the review heuristic, not the frozen hard-number grammar.
+HAN_SIGNED_POINTS = rf"{HAN_MAGNITUDE}{HAN_POINTS}"
 HAN_NEGATIVE = re.compile(
-    rf"(?<![担擔肩背承辜])[负負]\s*(?P<quantity>{VALUE}|(?:{CHINESE.pattern}))"
+    rf"(?<![担擔肩背承辜])[负負]\s*(?P<quantity>{VALUE}|{HAN_SIGNED_POINTS}|(?:{CHINESE.pattern}))"
 )
 
 
 def negative_quantities(text):
-    return Counter(re.sub(r"\s+", "", m.group("quantity")).replace("％", "%")
-                   for m in HAN_NEGATIVE.finditer(text))
+    quantities = Counter()
+    for m in HAN_NEGATIVE.finditer(text):
+        quantity = re.sub(r"\s+", "", m.group("quantity")).replace("％", "%")
+        if re.fullmatch(HAN_SIGNED_POINTS, quantity):
+            # Common simplified/traditional point-unit spellings are equivalent
+            # for this review hint alone; hard anchors remain literal.
+            quantity = quantity.translate(str.maketrans("個點兩萬億", "个点两万亿"))
+        quantities[quantity] += 1
+    return quantities
 
 # Long, undelimited or uncommon expressions require extra --term anchors or manual review.
 MATH = re.compile(
