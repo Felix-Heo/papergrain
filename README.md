@@ -26,13 +26,15 @@
 
 下载仓库的 ZIP 文件并解压，只需把 [academic-prose-edit](academic-prose-edit/) 整个目录复制到用户主目录的 `.agents/skills/` 下。最终应能看到 `~/.agents/skills/academic-prose-edit/SKILL.md`。不要复制评测目录。只希望在某个项目使用时，改放该项目的 `.agents/skills/` 下。
 
+需要复现同一版本时，在 GitHub 的提交历史中选定一次提交，记下完整的提交 SHA，再从该提交的文件页下载 ZIP。直接下载 `main` 分支的 ZIP 会随分支更新而改变。
+
 也可以在仓库根目录执行以下命令。目标已经存在时命令会停止，不覆盖旧版本；Windows 上可把 `python3` 换为 `py -3`。
 
 ```sh
 python3 -c "from pathlib import Path; import shutil; shutil.copytree('academic-prose-edit', Path.home() / '.agents' / 'skills' / 'academic-prose-edit')"
 ```
 
-卸载时只移走自己安装的 `academic-prose-edit` 目录，保留其他技能。若有本地改动，请先备份。
+更新或卸载时，只把自己安装的 `academic-prose-edit` 整个目录移到所有技能发现目录之外（例如主目录的 `PaperGrain-backups/`），保留其他技能。不要仅在 `.agents/skills/` 内给旧目录改名：Codex 仍可能读到其中的 `SKILL.md`。更新时再按上面的步骤安装；要回退，先移走新版，再把备份按原目录名放回原处。
 
 在 Codex 输入以下请求并附上原稿。如果没看到技能，请重启 Codex，参见 [Codex 官方安装与发现说明](https://developers.openai.com/codex/skills)。
 
@@ -45,7 +47,7 @@ python3 -c "from pathlib import Path; import shutil; shutil.copytree('academic-p
 
 ### 可选：本机核对两个版本
 
-在 [16 组配对难例](validation/pe32/RESULTS.md)中，v0.1.1-preview 的脚本拦下 15 条实质改动，漏过 1 条脚注错配；等价排版误报从 15 条降至 11 条。
+在 [16 组配对难例](validation/pe32/RESULTS.md)中，v0.1.1-preview 的脚本拦下 15 条实质改动，漏过 1 条脚注错配；等价排版误报从 15 条降至 11 条。这组数字来自当时冻结的脚本，不是对当前 `main` 脚本的测评；要复算这组结果，请在仓库根目录运行 `python3 -B validation/pe32/verify.py`。
 
 在仓库根目录准备两份 UTF-8 纯文本。这个脚本只读本地文件，不联网、不改稿，也不会调用语言模型。编辑技能本身由宿主模型执行，与本地脚本不同。
 
